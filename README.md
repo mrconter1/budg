@@ -1,71 +1,35 @@
-# villhöver- The Weekly Budget App
+# villhöver - weekly budget app
 
-A smart and flexible Flutter app to help you manage your weekly "wants" expenses, encourage saving, and develop better financial habits.
+A Flutter app for keeping your "wants" spending inside a fixed weekly budget.
 
-## Features
+## What it does
 
-- 💰 Set and manage a weekly budget for discretionary spending
-- 📅 Track expenses for each day of the week
-- 🏦 Accumulate unspent money as savings
-- 💸 Allow spending from savings for larger purchases
-- 🚫 Track and manage debts from overspending
-- 📊 Visual representation of budget, savings, and debts
-- 🎯 Set and track savings goals
-- 📈 Insights and analytics on spending patterns
-- 🌓 Light and dark mode support
-- 💾 Local data persistence
+- Set a weekly budget in kronor (default 1000 kr) in Settings.
+- Add expenses to any day of the week, with a quick-entry field on the main screen.
+- See what is left of the week's budget and what each day has cost; tap a day to see and remove its expenses.
+- On Monday the week resets automatically and the finished week is saved to a budget history, shown with week numbers.
+- Reset the current week by hand from Settings.
+- Light and dark theme.
+- Everything is stored locally on the device with `shared_preferences`.
 
-## Key Concepts
+## How to run
 
-- Weekly Budget: A set amount (e.g., 1.5k SEK) refreshed each week for "wants"
-- Savings: Unspent money accumulates over time
-- Flexible Spending: Use weekly budget or tap into savings
-- Debt Tracking: Overspending creates debt against future weeks
-- Long-term Financial Management: Learn to balance immediate wants with saving
+Requires the Flutter SDK (Dart 3.5 or later).
 
-## Getting Started
+```bash
+git clone https://github.com/mrconter1/budg.git
+cd budg
+mkdir -p assets/images
+flutter pub get
+flutter run
+```
 
-### Prerequisites
+`pubspec.yaml` lists an `assets/images/` folder that is not in the repo, so create it (empty is fine) before building.
 
-- Flutter (Channel stable, 2.x.x)
-- Dart SDK version: 2.x.x
+## Layout
 
-### Installation
+- `lib/src/budget/` - models, weekly view, daily view, expense entry and history
+- `lib/src/data/budget_repository.dart` - storage and the weekly reset
+- `lib/src/settings/` - budget amount, week reset, theme
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/yourusername/budg.git
-   ```
-
-2. Navigate to the project directory:
-   ```
-   cd budg
-   ```
-
-3. Get the dependencies:
-   ```
-   flutter pub get
-   ```
-
-4. Run the app:
-   ```
-   flutter run
-   ```
-
-## Architecture
-
-This app follows a clean architecture pattern and uses the following key packages:
-
-- `flutter_riverpod` for state management
-- `shared_preferences` for local data persistence
-- `flex_color_scheme` for theming
-
-## Acknowledgments
-
-- [Flutter](https://flutter.dev/) for the amazing framework
-- [Riverpod](https://riverpod.dev/) for the efficient state management solution
-- [flex_color_scheme](https://pub.dev/packages/flex_color_scheme) for the beautiful theming options
-
----
-
-Made with ❤️ by Rasmus Lindahl
+Uses `flutter_riverpod` for state and `flex_color_scheme` for theming.
